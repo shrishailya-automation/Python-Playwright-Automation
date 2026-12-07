@@ -32,7 +32,10 @@ jobs:
       - name: Run automation tests
         env:
           CI: "true"
-        run: python -m pytest
+        run: |
+          mkdir -p reports
+          mkdir -p screenshots
+          python -m pytest
 
       - name: Upload test reports
         if: always()
